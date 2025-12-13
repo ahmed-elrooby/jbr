@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+ .hero-bg {
+            background: linear-gradient(#1e40afb8, #3b82f6cc), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+.logos {
+    overflow: hidden;
+    padding: 60px 0;
+}
+
+.logos .logos-slide {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: slide 10s linear infinite;
+}
+.logos .logo-slide{
+        display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: slides 10s linear infinite;
+}
+@keyframes slides {
+    100% {
+        transform: translateX(0);
+    }
+    0% {
+        transform: translateX(50%); 
+    }
+}
+@keyframes slide {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(50%); /* مهم جدًا */
+    }
+}
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* في ملف globals.css */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(63, 103, 217, 0.1);
+}
+
+/* تأثيرات للزر */
+.send-btn {
+  background: linear-gradient(135deg, #3f67d9 0%, #2c4ca5 100%);
+  transition: all 0.3s ease;
+}
+
+.send-btn:hover {
+  background: linear-gradient(135deg, #2c4ca5 0%, #3f67d9 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(63, 103, 217, 0.3);
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out;
+}
