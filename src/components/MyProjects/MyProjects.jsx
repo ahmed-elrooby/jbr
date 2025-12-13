@@ -19,7 +19,7 @@ const ProjectsPage = () => {
       return filePath;
     }
 
-    return `http://192.168.1.25:5070${filePath}`;
+    return `https://jbrdigital.runasp.net${filePath}`;
   };
 
   // التصنيفات المعدلة بناءً على الـ response الجديد
@@ -81,20 +81,20 @@ const ProjectsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 pt-8">
+    <div className="min-h-screen pt-8 bg-gradient-to-br from-gray-50 to-blue-50">
       
       {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-l from-blue-600 to-indigo-700 text-white overflow-hidden">
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 items-center'>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <section className="relative py-16 overflow-hidden text-white md:py-24 bg-gradient-to-l from-blue-600 to-indigo-700">
+        <div className='grid items-center grid-cols-1 gap-4 md:grid-cols-2'>
+          <div className="relative z-10 px-4 mx-auto max-w-7xl sm:px-6">
             <div className="text-center">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              <h1 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">
                 مشاريعنا <span className="text-yellow-300">💼</span>
               </h1>
-              <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto mb-8">
+              <p className="max-w-3xl mx-auto mb-8 text-xl md:text-2xl opacity-90">
                 استكشف مجموعة مشاريعنا المتميزة التي تعكس إبداعنا وتميزنا في عالم التكنولوجيا
               </p>
-              <div className="w-24 h-1 bg-yellow-400 mx-auto rounded-full"></div>
+              <div className="w-24 h-1 mx-auto bg-yellow-400 rounded-full"></div>
             </div>
           </div>
           <div>
@@ -104,26 +104,26 @@ const ProjectsPage = () => {
       </section>
 
       <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <div className="px-4 mx-auto max-w-7xl sm:px-6">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold text-gray-800 md:text-4xl">
               جميع المشاريع <span className="text-blue-600">📂</span>
             </h2>
-            <p className="text-gray-600 text-lg">
+            <p className="text-lg text-gray-600">
               استعرض جميع مشاريعنا المتنوعة في مختلف المجالات
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 mb-8">
-            <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
+          <div className="p-6 mb-8 bg-white border border-gray-100 shadow-sm rounded-2xl">
+            <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
               <div className="relative w-full md:w-64">
-                <FaSearch className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <FaSearch className="absolute text-gray-400 transform -translate-y-1/2 right-3 top-1/2" />
                 <input
                   type="text"
                   placeholder="ابحث في المشاريع..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-4 pr-10 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-right"
+                  className="w-full py-2 pl-4 pr-10 text-right border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
 
@@ -141,7 +141,7 @@ const ProjectsPage = () => {
                   >
                     <span>{category.icon}</span>
                     {category.name}
-                    <span className="bg-white/20 px-2 py-1 rounded-full text-xs">
+                    <span className="px-2 py-1 text-xs rounded-full bg-white/20">
                       {category.count}
                     </span>
                   </button>
@@ -151,19 +151,19 @@ const ProjectsPage = () => {
           </div>
 
         <div className="max-h-screen overflow-y-scroll">
-         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map(project => (
               <div 
                 onClick={()=>{router.push(`/MyprojectsPage/${project?.id}`)}}
                 key={project.id}
-                className="bg-white cursor-pointer rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 group"
+                className="overflow-hidden transition-all duration-300 transform bg-white border border-gray-100 shadow-md cursor-pointer rounded-2xl hover:shadow-xl hover:-translate-y-1 group"
               >
                 <div className="relative h-48 overflow-hidden">
                   {project.imageUrl ? (
                     <img 
                       src={getImageUrl(project.imageUrl)} 
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
                     />
                   ) : (
                     <div className={`w-full h-full bg-gradient-to-r ${getCategoryColor(project.projectType)} flex items-center justify-center text-white text-xl font-bold group-hover:scale-110 transition-transform duration-300`}>
@@ -172,7 +172,7 @@ const ProjectsPage = () => {
                   )}
                   
                   {/* بادج التصنيف */}
-                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-medium text-gray-700 flex items-center gap-1">
+                  <div className="absolute flex items-center gap-1 px-3 py-1 text-sm font-medium text-gray-700 rounded-full top-3 left-3 bg-white/90 backdrop-blur-sm">
                     {getCategoryIcon(project.projectType)}
                     <span className="text-xs">
                       {project.projectType === 'Graphic design' ? 'تصميم' : 
@@ -182,23 +182,23 @@ const ProjectsPage = () => {
                   </div>
 
                   {/* بادج الحالة */}
-                  <div className="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                  <div className="absolute px-2 py-1 text-xs font-bold text-white bg-green-500 rounded-full top-3 right-3">
                     مكتمل
                   </div>
                 </div>
                 
                 <div className="p-5">
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="flex items-start justify-between mb-3">
                     <h3 className="text-lg font-bold text-gray-800">{project.title}</h3>
                   </div>
                   
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2">{project.description}</p>
+                  <p className="mb-4 text-sm text-gray-600 line-clamp-2">{project.description}</p>
                   
                  <div className="flex flex-wrap gap-1 mb-4">
   {project.technologies?.split(' ').map((tech, index) => (
     <span 
       key={index} 
-      className="bg-blue-50 text-blue-700 px-2 py-1 rounded-full text-xs font-medium"
+      className="px-2 py-1 text-xs font-medium text-blue-700 rounded-full bg-blue-50"
     >
       {tech}
     </span>
@@ -206,13 +206,13 @@ const ProjectsPage = () => {
 </div>
 
                   
-                  <div className="flex justify-between items-center text-sm text-gray-500">
+                  <div className="flex items-center justify-between text-sm text-gray-500">
                     <div className="flex items-center gap-1">
                       <FaCalendarAlt className="text-xs" />
                       {formatDate(project.completedOn)}
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="text-yellow-500 text-xs">★</span>
+                      <span className="text-xs text-yellow-500">★</span>
                       {project.projectType}
                     </div>
                   </div>
@@ -224,9 +224,9 @@ const ProjectsPage = () => {
 
           {/* رسالة عدم وجود نتائج */}
           {filteredProjects.length === 0 && (
-            <div className="text-center py-12">
-              <div className="text-6xl mb-4">🔍</div>
-              <h3 className="text-xl font-bold text-gray-700 mb-2">لا توجد مشاريع مطابقة</h3>
+            <div className="py-12 text-center">
+              <div className="mb-4 text-6xl">🔍</div>
+              <h3 className="mb-2 text-xl font-bold text-gray-700">لا توجد مشاريع مطابقة</h3>
               <p className="text-gray-500">جرب تغيير كلمات البحث أو التصنيفات</p>
             </div>
           )}
@@ -234,20 +234,20 @@ const ProjectsPage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+      <section className="py-16 text-center text-white bg-gradient-to-r from-blue-600 to-indigo-700">
+        <div className="max-w-4xl px-4 mx-auto sm:px-6">
+          <h2 className="mb-6 text-3xl font-bold md:text-4xl">
             لديك فكرة مشروع؟ <span className="text-yellow-300">💡</span>
           </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+          <p className="max-w-2xl mx-auto mb-8 text-xl opacity-90">
             دعنا نعمل معاً لتحويل فكرتك إلى واقع ملموس يلبي تطلعاتك ويتجاوز توقعاتك
           </p>
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button className="bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center gap-2">
+          <div className="flex flex-wrap justify-center gap-4">
+            <button className="flex items-center gap-2 px-8 py-3 font-bold text-blue-600 transition-all duration-300 transform bg-white shadow-lg hover:bg-gray-100 rounded-xl hover:scale-105">
               ابدأ مشروعك الآن
               <FaArrowRight />
             </button>
-            <button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 font-bold py-3 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 flex items-center gap-2">
+            <button className="flex items-center gap-2 px-8 py-3 font-bold text-white transition-all duration-300 transform bg-transparent border-2 border-white hover:bg-white hover:text-blue-600 rounded-xl hover:scale-105">
               اطلب استشارة مجانية
             </button>
           </div>

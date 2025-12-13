@@ -126,20 +126,20 @@ const getImageUrl = (filePath) => {
     return filePath;
   }
 
-  return `http://192.168.1.25:5070${filePath}`;
+  return `https://jbrdigital.runasp.net${filePath}`;
 };
 
 
   return (
-    <section className='py-16 px-6 bg-gray-50'>
+    <section className='px-6 py-16 bg-gray-50'>
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
         variants={containerVariants}
-        className='text-center mb-12'
+        className='mb-12 text-center'
       >
-        <motion.h2 variants={itemVariants} className='text-3xl md:text-4xl font-bold text-secondary mb-4'>
+        <motion.h2 variants={itemVariants} className='mb-4 text-3xl font-bold md:text-4xl text-secondary'>
           فريقنا <motion.span
             animate={{ scale: [1, 1.2, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
@@ -148,7 +148,7 @@ const getImageUrl = (filePath) => {
             👥
           </motion.span>
         </motion.h2>
-        <motion.p variants={itemVariants} className='text-gray-600 max-w-2xl mx-auto'>
+        <motion.p variants={itemVariants} className='max-w-2xl mx-auto text-gray-600'>
           فريقنا المتميز من المحترفين الذين يعملون بجد لتحقيق أفضل النتائج لعملائنا 🏆
         </motion.p>
         <motion.span
@@ -161,7 +161,7 @@ const getImageUrl = (filePath) => {
       </motion.div>
 
       {/* Swiper Slider */}
-      <div className='max-w-7xl mx-auto'>
+      <div className='mx-auto max-w-7xl'>
         <Swiper
           modules={[Autoplay]}
           spaceBetween={30}
@@ -183,7 +183,7 @@ const getImageUrl = (filePath) => {
                 whileInView="visible"
                 viewport={{ once: true }}
                 whileHover="hover"
-                className='bg-white rounded-xl shadow-lg overflow-hidden text-center hover:shadow-2xl transition-all duration-300 cursor-pointer'
+                className='overflow-hidden text-center transition-all duration-300 bg-white shadow-lg cursor-pointer rounded-xl hover:shadow-2xl'
                 onClick={() => openModal(member)}
               >
                 <div className='relative h-[240px] bg-gradient-to-br from-primary to-secondary'>
@@ -193,26 +193,26 @@ const getImageUrl = (filePath) => {
                       alt={member.fullName}
                       fill
                        unoptimized
-                      className="h-full w-full object-cover"
+                      className="object-cover w-full h-full"
                      
                     />
                   }
                   {member.isManager && (
-                    <div className='absolute top-3 right-3 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-bold'>
+                    <div className='absolute px-2 py-1 text-xs font-bold text-white bg-yellow-500 rounded-full top-3 right-3'>
                       مدير
                     </div>
                   )}
                 </div>
                 <div className='p-6'>
-                  <h1 className='text-xl font-bold text-secondary mb-1'>{member.fullName}</h1>
+                  <h1 className='mb-1 text-xl font-bold text-secondary'>{member.fullName}</h1>
                   <p className='text-[#f59e0b] font-semibold mb-3'>{member.roleTitle}</p>
-                  <p className='text-gray-600 text-sm leading-relaxed line-clamp-3'>
+                  <p className='text-sm leading-relaxed text-gray-600 line-clamp-3'>
                     {member.bio || 'لا توجد نبذة تعريفية'}
                   </p>
                   <motion.button 
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className='mt-4 text-primary hover:text-secondary font-medium text-sm transition-colors duration-300 flex items-center justify-center gap-1 mx-auto'
+                    className='flex items-center justify-center gap-1 mx-auto mt-4 text-sm font-medium transition-colors duration-300 text-primary hover:text-secondary'
                   >
                     📖 عرض التفاصيل
                   </motion.button>
@@ -231,7 +231,7 @@ const getImageUrl = (filePath) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0  mt-16 pt-8 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 pt-8 mt-16 bg-black bg-opacity-50"
             onClick={closeModal}
           >
             <motion.div
@@ -243,11 +243,11 @@ const getImageUrl = (filePath) => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative">
-                <div className="bg-gradient-to-r from-primary to-secondary p-6 rounded-t-2xl text-white">
+                <div className="p-6 text-white bg-gradient-to-r from-primary to-secondary rounded-t-2xl">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       {selectedMember.file ? (
-                        <div className="relative w-16 h-16 rounded-full overflow-hidden bg-white">
+                        <div className="relative w-16 h-16 overflow-hidden bg-white rounded-full">
                           <img
                             src={getImageUrl(selectedMember.file)}
                             alt={selectedMember.fullName}
@@ -257,7 +257,7 @@ const getImageUrl = (filePath) => {
                               e.target.nextSibling.style.display = 'flex';
                             }}
                           />
-                          <div className="absolute inset-0 hidden items-center justify-center text-2xl bg-gray-200">
+                          <div className="absolute inset-0 items-center justify-center hidden text-2xl bg-gray-200">
                             {getRoleEmoji(selectedMember.roleTitle)}
                           </div>
                         </div>
@@ -265,7 +265,7 @@ const getImageUrl = (filePath) => {
                         <motion.div
                           animate={{ rotate: [0, 360] }}
                           transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                          className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-2xl"
+                          className="flex items-center justify-center w-16 h-16 text-2xl rounded-full bg-white/20"
                         >
                           {getRoleEmoji(selectedMember.roleTitle)}
                         </motion.div>
@@ -274,7 +274,7 @@ const getImageUrl = (filePath) => {
                         <h2 className="text-2xl font-bold">{selectedMember.fullName}</h2>
                         <p className="text-white/90">{selectedMember.roleTitle}</p>
                         {selectedMember.isManager && (
-                          <span className="bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-bold mt-1 inline-block">
+                          <span className="inline-block px-2 py-1 mt-1 text-xs font-bold text-white bg-yellow-500 rounded-full">
                             مدير الفريق
                           </span>
                         )}
@@ -285,7 +285,7 @@ const getImageUrl = (filePath) => {
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={closeModal}
-                      className="text-white hover:text-gray-200 text-2xl transition-colors duration-300"
+                      className="text-2xl text-white transition-colors duration-300 hover:text-gray-200"
                     >
                       ✕
                     </motion.button>
@@ -295,7 +295,7 @@ const getImageUrl = (filePath) => {
                 {/* Content */}
                 <div className="p-6">
                   <div className="mb-6">
-                    <h3 className="text-lg font-semibold text-secondary mb-3 flex items-center gap-2">
+                    <h3 className="flex items-center gap-2 mb-3 text-lg font-semibold text-secondary">
                       <motion.span
                         animate={{ scale: [1, 1.1, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
@@ -304,17 +304,17 @@ const getImageUrl = (filePath) => {
                       </motion.span>
                       نبذة عني
                     </h3>
-                    <p className="text-gray-600 leading-relaxed text-justify">
+                    <p className="leading-relaxed text-justify text-gray-600">
                       {selectedMember.bio || 'لا توجد نبذة تعريفية'}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                  <div className="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2">
                     <motion.div 
                       whileHover={{ scale: 1.02 }}
-                      className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg"
+                      className="flex items-center gap-3 p-4 rounded-lg bg-gray-50"
                     >
-                      <div className="text-primary text-xl">
+                      <div className="text-xl text-primary">
                         <motion.span
                           animate={{ y: [0, -2, 0] }}
                           transition={{ duration: 2, repeat: Infinity }}
@@ -324,15 +324,15 @@ const getImageUrl = (filePath) => {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500">البريد الإلكتروني</p>
-                        <p className="text-secondary font-medium">{selectedMember.email || 'غير متوفر'}</p>
+                        <p className="font-medium text-secondary">{selectedMember.email || 'غير متوفر'}</p>
                       </div>
                     </motion.div>
 
                     <motion.div 
                       whileHover={{ scale: 1.02 }}
-                      className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg"
+                      className="flex items-center gap-3 p-4 rounded-lg bg-gray-50"
                     >
-                      <div className="text-primary text-xl">
+                      <div className="text-xl text-primary">
                         <motion.span
                           animate={{ y: [0, -2, 0] }}
                           transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
@@ -342,7 +342,7 @@ const getImageUrl = (filePath) => {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500">الهاتف</p>
-                        <p className="text-secondary font-medium">{selectedMember.phone || 'غير متوفر'}</p>
+                        <p className="font-medium text-secondary">{selectedMember.phone || 'غير متوفر'}</p>
                       </div>
                     </motion.div>
                   </div>
@@ -350,16 +350,16 @@ const getImageUrl = (filePath) => {
                   {selectedMember.linkedIn && (
                     <motion.div 
                       whileHover={{ scale: 1.02 }}
-                      className="flex items-center gap-3 p-4 bg-blue-50 rounded-lg mb-6"
+                      className="flex items-center gap-3 p-4 mb-6 rounded-lg bg-blue-50"
                     >
-                      <div className="text-blue-600 text-xl">💼</div>
+                      <div className="text-xl text-blue-600">💼</div>
                       <div>
                         <p className="text-sm text-gray-500">LinkedIn</p>
                         <Link
                           href={selectedMember.linkedIn.startsWith('http') ? selectedMember.linkedIn : `https://${selectedMember.linkedIn}`}
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="text-blue-600 font-medium hover:underline"
+                          className="font-medium text-blue-600 hover:underline"
                         >
                           عرض الملف الشخصي
                         </Link>
@@ -369,13 +369,13 @@ const getImageUrl = (filePath) => {
                 </div>
 
                 {/* Footer */}
-                <div className="border-t border-gray-200 p-6">
-                  <div className="flex flex-col sm:flex-row justify-end gap-3">
+                <div className="p-6 border-t border-gray-200">
+                  <div className="flex flex-col justify-end gap-3 sm:flex-row">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={closeModal}
-                      className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-300 font-medium"
+                      className="px-6 py-3 font-medium text-gray-700 transition-colors duration-300 border border-gray-300 rounded-lg hover:bg-gray-50"
                     >
                       إغلاق
                     </motion.button>
@@ -388,7 +388,7 @@ const getImageUrl = (filePath) => {
                         }
                         closeModal();
                       }}
-                      className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors duration-300 font-medium flex items-center gap-2"
+                      className="flex items-center gap-2 px-6 py-3 font-medium text-white transition-colors duration-300 rounded-lg bg-primary hover:bg-secondary"
                     >
                       <span>📞</span>
                       تواصل مع {selectedMember.fullName.split(' ')[0]}

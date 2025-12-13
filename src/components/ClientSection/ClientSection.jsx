@@ -23,7 +23,7 @@ const ClientsSection = () => {
     }
 
     const formattedPath = filePath.startsWith('/') ? filePath : `/${filePath}`;
-    return `http://192.168.1.25:5070${formattedPath}`;
+    return `https://jbrdigital.runasp.net${formattedPath}`;
   };
 
   // Animation variants
@@ -61,7 +61,7 @@ const ClientsSection = () => {
   // عرض الشبكة
   const renderGridView = () => (
     <motion.div 
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 "
+      className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 "
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
@@ -72,27 +72,27 @@ const ClientsSection = () => {
           key={client.id}
           variants={itemVariants}
           whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
-          className="bg-white rounded-xl shadow-md overflow-hidden cursor-pointer border border-gray-100"
+          className="overflow-hidden bg-white border border-gray-100 shadow-md cursor-pointer rounded-xl"
           onClick={() => openClientDetails(client)}
         >
-          <div className="p-6 flex flex-col items-center text-center h-full">
-            <div className="h-20 w-20 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 overflow-hidden">
+          <div className="flex flex-col items-center h-full p-6 text-center">
+            <div className="flex items-center justify-center w-20 h-20 mb-4 overflow-hidden rounded-full bg-gradient-to-br from-primary to-secondary">
               {client?.logo ? (
                 <img 
                   src={getImageUrl(client.logo)} 
                   alt={client.name} 
-                  className="max-w-full max-h-full rounded-full object-contain p-1" 
+                  className="object-contain max-w-full max-h-full p-1 rounded-full" 
                 />
               ) : (
-                <span className="text-white font-bold text-xl">
+                <span className="text-xl font-bold text-white">
                   {client.name?.charAt(0) || 'C'}
                 </span>
               )}
             </div>
             
-            <h3 className="text-lg font-bold text-secondary mb-2">{client.name}</h3>
+            <h3 className="mb-2 text-lg font-bold text-secondary">{client.name}</h3>
             
-            <p className="text-gray-600 text-sm line-clamp-2 flex-grow">
+            <p className="flex-grow text-sm text-gray-600 line-clamp-2">
               {client.description}
             </p>
             
@@ -109,9 +109,9 @@ const ClientsSection = () => {
     const doubled = uniqueClients ? [...uniqueClients, ...uniqueClients] : [];
 
     return (
-      <div className="logos w-full mx-auto mt-8">
+      <div className="w-full mx-auto mt-8 logos">
         <motion.div 
-          className="logo-slide flex space-x-6 overflow-hidden"
+          className="flex space-x-6 overflow-hidden logo-slide"
           animate={{
             x: [0, -((uniqueClients?.length || 0) * 288)] // 288px هو العرض التقريبي لكل كارد
           }}
@@ -139,28 +139,28 @@ const ClientsSection = () => {
                 <motion.div 
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.5 }}
-                  className="h-16 w-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-3 overflow-hidden"
+                  className="flex items-center justify-center w-16 h-16 mx-auto mb-3 overflow-hidden rounded-full bg-gradient-to-br from-primary to-secondary"
                 >
                   {client?.logo ? (
                     <img 
                       src={getImageUrl(client.logo)} 
                       alt={client.name} 
-                      className="max-w-full rounded-full max-h-full object-contain p-1" 
+                      className="object-contain max-w-full max-h-full p-1 rounded-full" 
                     />
                   ) : (
-                    <span className="text-white font-bold text-lg">
+                    <span className="text-lg font-bold text-white">
                       {client.name?.charAt(0) || 'C'}
                     </span>
                   )}
                 </motion.div>
-                <span className="text-secondary font-semibold block">{client.name}</span>
+                <span className="block font-semibold text-secondary">{client.name}</span>
                 
                 {/* عرض الوصف إذا موجود */}
                 {client.description && (
                   <motion.p 
                     initial={{ opacity: 0, height: 0 }}
                     whileHover={{ opacity: 1, height: 'auto' }}
-                    className="text-gray-500 text-xs mt-2 overflow-hidden line-clamp-2"
+                    className="mt-2 overflow-hidden text-xs text-gray-500 line-clamp-2"
                   >
                     {client.description}
                   </motion.p>
@@ -174,17 +174,17 @@ const ClientsSection = () => {
   };
 
   return (
-    <section className="py-16 px-6 bg-gray-50">
+    <section className="px-6 py-16 bg-gray-50">
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
         variants={containerVariants}
-        className="text-center mb-12"
+        className="mb-12 text-center"
       >
         <motion.h2 
           variants={itemVariants}
-          className="text-3xl md:text-4xl font-bold text-secondary mb-4"
+          className="mb-4 text-3xl font-bold md:text-4xl text-secondary"
         >
           عملاؤنا 
           <motion.span
@@ -197,7 +197,7 @@ const ClientsSection = () => {
         </motion.h2>
         <motion.p 
           variants={itemVariants}
-          className="text-gray-600 max-w-2xl mx-auto"
+          className="max-w-2xl mx-auto text-gray-600"
         >
           نفتخر بشراكتنا مع أبرز الشركات والمؤسسات الرائدة في السوق
         </motion.p>
@@ -240,37 +240,37 @@ const ClientsSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50"
           onClick={closeClientDetails}
         >
           <motion.div 
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white rounded-xl shadow-xl max-w-md w-full p-6"
+            className="w-full max-w-md p-6 bg-white shadow-xl rounded-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-start mb-4">
+            <div className="flex items-start justify-between mb-4">
               <h3 className="text-2xl font-bold text-secondary">{selectedClient.name}</h3>
               <button 
                 onClick={closeClientDetails}
-                className="text-gray-500 hover:text-gray-700 text-xl"
+                className="text-xl text-gray-500 hover:text-gray-700"
               >
                 ✕
               </button>
             </div>
             
             <div className="flex flex-col items-center mb-6">
-              <div className="h-24 w-24 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 overflow-hidden">
+              <div className="flex items-center justify-center w-24 h-24 mb-4 overflow-hidden rounded-full bg-gradient-to-br from-primary to-secondary">
                 
                   <img 
                     src={getImageUrl(selectedClient.logo)} 
                     alt={selectedClient.name} 
-                    className="max-w-full max-h-full rounded-full object-contain p-2" 
+                    className="object-contain max-w-full max-h-full p-2 rounded-full" 
                   />
                
               </div>
               
-              <p className="text-gray-600 text-center mb-4">
+              <p className="mb-4 text-center text-gray-600">
                 {selectedClient.description}
               </p>
             </div>
@@ -283,7 +283,7 @@ const ClientsSection = () => {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="bg-primary text-white px-4 py-2 rounded font-medium"
+                  className="px-4 py-2 font-medium text-white rounded bg-primary"
                 >
                   زيارة الموقع
                 </motion.a>
@@ -292,7 +292,7 @@ const ClientsSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={closeClientDetails}
-                className="bg-gray-200 text-gray-700 px-4 py-2 rounded font-medium"
+                className="px-4 py-2 font-medium text-gray-700 bg-gray-200 rounded"
               >
                 إغلاق
               </motion.button>
@@ -307,10 +307,10 @@ const ClientsSection = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="text-center mt-12"
+        className="mt-12 text-center"
       >
         <motion.p 
-          className="text-gray-600 mb-4"
+          className="mb-4 text-gray-600"
           animate={{ 
             scale: [1, 1.02, 1] 
           }}
@@ -325,7 +325,7 @@ const ClientsSection = () => {
           onClick={()=>{router.push("/ContactPage")}}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors duration-300 font-semibold"
+          className="px-6 py-2 font-semibold text-white transition-colors duration-300 rounded-lg bg-primary hover:bg-secondary"
         >
           انضم إلى عملائنا
         </motion.button>

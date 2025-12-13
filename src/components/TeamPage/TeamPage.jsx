@@ -44,7 +44,7 @@ const getImageUrl = (filePath) => {
     return filePath;
   }
 
-  return `http://192.168.1.25:5070${filePath}`;
+  return `https://jbrdigital.runasp.net${filePath}`;
 };
   const stats = [
     { number: '50+', label: 'مشروع سنوياً', icon: '🚀' },
@@ -61,40 +61,40 @@ const getImageUrl = (filePath) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900 pt-20 overflow-hidden">
+    <div className="min-h-screen pt-20 overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900">
       
-      <section className="relative py-20 md:py-32 overflow-hidden">
+      <section className="relative py-20 overflow-hidden md:py-32">
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
-          <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse animation-delay-4000"></div>
+          <div className="absolute bg-purple-500 rounded-full top-1/4 left-1/4 w-96 h-96 mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+          <div className="absolute bg-blue-500 rounded-full top-1/3 right-1/4 w-96 h-96 mix-blend-multiply filter blur-3xl opacity-20 animate-pulse animation-delay-2000"></div>
+          <div className="absolute rounded-full bottom-1/4 left-1/3 w-96 h-96 bg-cyan-500 mix-blend-multiply filter blur-3xl opacity-20 animate-pulse animation-delay-4000"></div>
         </div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="relative z-10 px-4 mx-auto max-w-7xl sm:px-6">
           <div className="text-center">
-            <div className='grid grid-cols-1 md:grid-cols-2 items-center justify-between'>
+            <div className='grid items-center justify-between grid-cols-1 md:grid-cols-2'>
               <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+                <h1 className="mb-6 text-5xl font-black text-transparent text-white md:text-7xl lg:text-8xl bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-400 bg-clip-text">
                   فريقنا <span className="text-yellow-400">🌟</span>
                 </h1>
-                <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+                <p className="max-w-4xl mx-auto mb-8 text-xl leading-relaxed text-gray-300 md:text-2xl">
                   نخبة من العباقرة والمبدعين الذين يجمعون بين الخبرة العميقة والإبداع اللامحدود 
                   لصنع المستحيل وتحقيق ما يتجاوز الخيال
                 </p>
-                <div className="w-32 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 mx-auto rounded-full mb-12"></div>
+                <div className="w-32 h-1 mx-auto mb-12 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400"></div>
               </div>
               <Lottie animationData={teamLottie} loop={true}/>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div className="grid max-w-4xl grid-cols-2 gap-6 mx-auto md:grid-cols-4">
               {stats.map((stat, idx) => (
                 <div 
                   key={idx}
-                  className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:border-cyan-400/50 transition-all duration-500 transform hover:-translate-y-2"
+                  className="p-6 transition-all duration-500 transform border bg-white/10 backdrop-blur-lg rounded-2xl border-white/20 hover:border-cyan-400/50 hover:-translate-y-2"
                 >
-                  <div className="text-3xl mb-2">{stat.icon}</div>
-                  <div className="text-3xl font-bold text-white mb-1">{stat.number}</div>
-                  <div className="text-cyan-200 font-medium">{stat.label}</div>
+                  <div className="mb-2 text-3xl">{stat.icon}</div>
+                  <div className="mb-1 text-3xl font-bold text-white">{stat.number}</div>
+                  <div className="font-medium text-cyan-200">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -103,17 +103,17 @@ const getImageUrl = (filePath) => {
       </section>
 
       <section className="py-20 bg-gradient-to-b from-gray-900/50 to-transparent">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
+        <div className="px-4 mx-auto max-w-7xl sm:px-6">
+          <div className="mb-12 text-center">
+            <h2 className="mb-6 text-4xl font-black text-white md:text-5xl">
               كل النجوم <span className="text-purple-400">✨</span>
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            <p className="max-w-3xl mx-auto text-xl text-gray-300">
               تعرف على كل أعضاء فريقنا المتميزين الذين يصنعون الفرق في كل مشروع
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 justify-center mb-12">
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
             {departments.map(dept => (
               <button
                 key={dept.id}
@@ -126,21 +126,21 @@ const getImageUrl = (filePath) => {
               >
                 <span className="text-xl">{dept.icon}</span>
                 {dept.name}
-                <span className="bg-white/20 px-2 py-1 rounded-full text-xs">
+                <span className="px-2 py-1 text-xs rounded-full bg-white/20">
                   {dept.count}
                 </span>
               </button>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredMembers.map((member, index) => {
               const socialLinks = getSocialLinks(member);
               
               return (
                 <div 
                   key={member.id}
-                  className="group relative"
+                  className="relative group"
                   onMouseEnter={() => setHoveredMember(member.id)}
                   onMouseLeave={() => setHoveredMember(null)}
                 >
@@ -151,23 +151,23 @@ const getImageUrl = (filePath) => {
                   }`}>
                     
                     {member.isManager && (
-                      <div className="absolute -top-3 -right-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-gray-900 px-3 py-1 rounded-full text-sm font-bold z-10">
+                      <div className="absolute z-10 px-3 py-1 text-sm font-bold text-gray-900 rounded-full -top-3 -right-3 bg-gradient-to-r from-yellow-500 to-orange-500">
                         👑 مدير
                       </div>
                     )}
 
                     <div className="relative mb-4">
                       {member.file ? (
-                        <div className="w-20 h-20 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl p-1 mx-auto">
+                        <div className="w-20 h-20 p-1 mx-auto bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl">
                           <img 
                             src={getImageUrl(member?.file)} 
                             alt={member.fullName}
-                            className="w-full h-full rounded-xl object-cover"
+                            className="object-cover w-full h-full rounded-xl"
                           />
                         </div>
                       ) : (
-                        <div className="w-20 h-20 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl p-1 mx-auto">
-                          <div className="w-full h-full bg-gray-800 rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                        <div className="w-20 h-20 p-1 mx-auto bg-gradient-to-r from-cyan-400 to-purple-500 rounded-2xl">
+                          <div className="flex items-center justify-center w-full h-full text-xl font-bold text-white bg-gray-800 rounded-xl">
                             {member.fullName?.split(' ').map(n => n[0]).join('')}
                           </div>
                         </div>
@@ -175,9 +175,9 @@ const getImageUrl = (filePath) => {
                     </div>
 
                     <div className="text-center">
-                      <h3 className="text-lg font-black text-white mb-1">{member.fullName}</h3>
-                      <p className="text-cyan-400 font-bold text-sm mb-3">{member.roleTitle}</p>
-                      <p className="text-gray-400 text-sm mb-4 line-clamp-2">{member.bio}</p>
+                      <h3 className="mb-1 text-lg font-black text-white">{member.fullName}</h3>
+                      <p className="mb-3 text-sm font-bold text-cyan-400">{member.roleTitle}</p>
+                      <p className="mb-4 text-sm text-gray-400 line-clamp-2">{member.bio}</p>
 
                       <div className={`flex gap-2 justify-center transition-all duration-300 ${
                         hoveredMember === member.id ? 'opacity-100' : 'opacity-0 h-0'
@@ -188,7 +188,7 @@ const getImageUrl = (filePath) => {
                             href={link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center text-white hover:bg-cyan-500 transition-colors duration-200 text-sm"
+                            className="flex items-center justify-center w-8 h-8 text-sm text-white transition-colors duration-200 rounded-lg bg-white/10 hover:bg-cyan-500"
                           >
                             {platform === 'linkedin' && <FaLinkedin />}
                             {platform === 'email' && <FaEnvelope />}
@@ -206,18 +206,18 @@ const getImageUrl = (filePath) => {
         </div>
       </section>
 
-      <section className="py-20 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-3xl p-12 border border-cyan-500/20 backdrop-blur-lg">
-            <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
+      <section className="relative py-20">
+        <div className="max-w-4xl px-4 mx-auto text-center sm:px-6">
+          <div className="p-12 border bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-3xl border-cyan-500/20 backdrop-blur-lg">
+            <h2 className="mb-6 text-4xl font-black text-white md:text-5xl">
               انضم إلى فريق النجوم <span className="text-yellow-400">🚀</span>
             </h2>
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            <p className="max-w-2xl mx-auto mb-8 text-xl text-gray-300">
               هل تمتلك الموهبة والشغف لصنع الفرق؟ انضم إلى فريقنا من المبدعين واصنع مستقبلاً يتجاوز الخيال
             </p>
-            <div className="mt-4 justify-center flex">
+            <div className="flex justify-center mt-4">
               
-              <button onClick={()=>{router.push("/ContactPage")}} className="bg-white/10 hover:bg-white/20 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 border border-white/20 backdrop-blur-lg flex items-center gap-3">
+              <button onClick={()=>{router.push("/ContactPage")}} className="flex items-center gap-3 px-8 py-4 font-bold text-white transition-all duration-300 transform border bg-white/10 hover:bg-white/20 rounded-2xl hover:scale-105 border-white/20 backdrop-blur-lg">
                 <FaEnvelope /> تواصل معنا
               </button>
             </div>
