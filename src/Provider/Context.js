@@ -8,6 +8,7 @@ export const contextdata = createContext()
 
 const Context = ({children}) => {
 const baseURL = process.env.NEXT_PUBLIC_API_URL;
+console.log(baseURL)
 const [loadding,setLoadding] = useState(false)
 // contact
 const initialvalues={
